@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northline Towing | 24/7 Towing & Car Transport Australia</title>
+<meta name="description" content="24/7 emergency towing, accident recovery, tilt-tray car transport and interstate vehicle transport across Australia. Fast response, upfront quotes, fully insured.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1117; --ink-2:#161c25; --ink-3:#212a36;
+  --yellow:#ffc21a; --yellow-2:#ffb000;
+  --text:#1b2230; --muted:#5b6475; --line:#e6e8ec; --bg:#f5f6f8; --white:#fff;
+  --radius:14px; --shadow:0 18px 40px -18px rgba(13,17,23,.35);
+  --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+h1,h2,h3,.display{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-2)}
+.eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow)}
+.section{padding:96px 0}
+.section-head{max-width:720px;margin-bottom:52px}
+.section-head h2{font-size:clamp(34px,4.6vw,54px);margin:12px 0 14px;color:var(--ink)}
+.section-head p{color:var(--muted);font-size:17px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:10px;font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-yellow:hover{background:var(--yellow-2);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-3)}
+.btn svg{width:18px;height:18px}
+
+/* Top bar */
+.topbar{background:var(--ink);color:#c6ccd6;font-size:13.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:9px;padding-bottom:9px}
+.topbar .live{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2bd46b;box-shadow:0 0 0 0 rgba(43,212,107,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(43,212,107,0)}100%{box-shadow:0 0 0 0 rgba(43,212,107,0)}}
+.topbar .links{display:flex;gap:22px}
+.topbar a:hover{color:var(--yellow)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
+header.scrolled{box-shadow:0 8px 30px -14px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-mark{width:44px;height:44px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.logo-mark svg{width:28px}
+.logo-text{font-family:"Barlow Condensed";font-weight:800;font-size:25px;letter-spacing:.02em;text-transform:uppercase;line-height:.9;color:var(--ink)}
+.logo-text small{display:block;font-size:11.5px;letter-spacing:.22em;color:var(--muted);font-weight:700;margin-top:3px}
+.menu{display:flex;gap:30px;font-weight:600;font-size:15px}
+.menu a{position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--yellow);transition:.25s}
+.menu a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:16px}
+.nav-phone{display:flex;align-items:center;gap:10px;font-weight:700}
+.nav-phone .ic{width:40px;height:40px;border-radius:50%;background:#fff4d1;display:grid;place-items:center}
+.nav-phone .ic svg{width:18px;color:var(--ink)}
+.nav-phone small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:10px}
+.burger span{display:block;width:24px;height:2.5px;background:var(--ink);margin:5px auto;border-radius:2px;transition:.25s}
+
+/* Hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 85% 10%,rgba(255,194,26,.18),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(66,110,255,.12),transparent 60%)}
+.hero-stripes{position:absolute;right:-120px;bottom:-40px;width:520px;height:140px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 22px,var(--ink) 22px 44px);opacity:.12;transform:rotate(-8deg)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:84px;padding-bottom:96px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:8px 14px;border-radius:99px;font-size:13.5px;font-weight:600;color:#e3e7ee}
+.hero h1{font-size:clamp(46px,6.6vw,84px);margin:22px 0 20px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{font-size:18.5px;color:#b9c1ce;max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 40px}
+.hero-truck{max-width:560px;margin-top:6px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.hero-checks{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:14.5px;color:#d6dbe3;font-weight:500}
+.hero-checks span{display:flex;align-items:center;gap:8px}
+.hero-checks svg{width:18px;color:var(--yellow)}
+
+/* Quote card */
+.quote-card{background:#fff;color:var(--text);border-radius:18px;padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);position:relative}
+.quote-card::before{content:"";position:absolute;top:0;left:30px;right:30px;height:5px;background:var(--yellow);border-radius:0 0 6px 6px}
+.quote-card h3{font-size:30px;color:var(--ink)}
+.quote-card .sub{color:var(--muted);font-size:14.5px;margin:4px 0 20px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.field label{font-size:12.5px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fbfbfc;color:var(--text);transition:.2s}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--yellow-2);background:#fff;box-shadow:0 0 0 4px rgba(255,194,26,.2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+.form-status{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14.5px;font-weight:600}
+.form-status.ok{display:block;background:#e7f8ee;color:#137a3c}
+.form-status.err{display:block;background:#fdecec;color:#b42318}
+.hp{position:absolute;left:-9999px}
+
+/* Stats */
+.stats{background:var(--yellow)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 20px;text-align:center;border-right:1px solid rgba(13,17,23,.14)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Barlow Condensed";font-size:54px;line-height:1;color:var(--ink)}
+.stat>span{font-weight:600;font-size:14.5px;color:#3a3218}
+
+/* Services */
+.services{background:var(--bg)}
+.grid-services{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden;transition:.3s}
+.svc::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--yellow);transition:.35s}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.svc:hover::after{width:100%}
+.svc .ic{width:58px;height:58px;border-radius:14px;background:var(--ink);display:grid;place-items:center;margin-bottom:22px;transition:.3s}
+.svc:hover .ic{background:var(--yellow)}
+.svc .ic svg{width:30px;color:var(--yellow);transition:.3s}
+.svc:hover .ic svg{color:var(--ink)}
+.svc h3{font-size:25px;color:var(--ink);margin-bottom:10px}
+.svc p{color:var(--muted);font-size:15px}
+.svc .num{position:absolute;top:18px;right:22px;font-family:"Barlow Condensed";font-weight:800;font-size:40px;color:#eef0f3}
+
+/* Why */
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why-visual{position:relative;border-radius:22px;background:linear-gradient(160deg,var(--ink-3),var(--ink));padding:40px 30px 30px;overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end}
+.why-visual .road{position:absolute;left:0;right:0;bottom:78px;height:4px;background:repeating-linear-gradient(90deg,var(--yellow) 0 40px,transparent 40px 70px);opacity:.6;animation:road 1.2s linear infinite}
+@keyframes road{to{background-position:-70px 0}}
+.why-visual .float{position:absolute;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+.why-visual .float b{font-family:"Barlow Condensed";font-size:30px;display:block;line-height:1;color:var(--ink)}
+.why-visual .float small{color:var(--muted);font-weight:600;font-size:12.5px}
+.why-visual .f1{top:30px;left:30px}
+.why-visual .f2{top:120px;right:26px}
+.why-visual .f1 .ic,.why-visual .f2 .ic{width:42px;height:42px;border-radius:10px;background:#fff4d1;display:grid;place-items:center}
+.why-visual .f1 svg,.why-visual .f2 svg{width:22px}
+.why-list{display:grid;gap:20px;margin-top:10px}
+.why-item{display:flex;gap:18px;padding:20px;border-radius:var(--radius);border:1px solid var(--line);transition:.25s}
+.why-item:hover{border-color:var(--yellow);background:#fffcf2}
+.why-item .ic{flex:none;width:50px;height:50px;border-radius:12px;background:#fff4d1;display:grid;place-items:center}
+.why-item .ic svg{width:26px;color:var(--ink)}
+.why-item h4{font-size:17.5px;color:var(--ink);margin-bottom:4px}
+.why-item p{color:var(--muted);font-size:15px}
+
+/* Process */
+.process{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.process .section-head h2{color:#fff}
+.process .section-head p{color:#9aa4b4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:36px;left:8%;right:8%;height:2px;background:repeating-linear-gradient(90deg,rgba(255,194,26,.6) 0 10px,transparent 10px 20px)}
+.step{position:relative;text-align:center;padding:0 10px}
+.step .n{width:72px;height:72px;margin:0 auto 22px;border-radius:50%;background:var(--ink);border:2px solid var(--yellow);display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:800;font-size:30px;color:var(--yellow);position:relative;z-index:1}
+.step h4{font-family:"Barlow Condensed";text-transform:uppercase;font-size:24px;margin-bottom:8px}
+.step p{color:#9aa4b4;font-size:15px}
+
+/* Areas */
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.area{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;transition:.25s}
+.area span{display:flex;align-items:center;gap:12px}
+.area svg{width:20px;color:var(--yellow-2)}
+.area small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.area:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.area:hover small{color:var(--yellow)}
+.areas-note{margin-top:26px;text-align:center;color:var(--muted)}
+.areas-note a{color:var(--ink);font-weight:700;border-bottom:2px solid var(--yellow)}
+
+/* Fleet band */
+.fleet{background:var(--bg)}
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fleet-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:.3s}
+.fleet-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.fleet-card .img{height:190px;background:linear-gradient(160deg,#1d2633,#0d1117);display:grid;place-items:center;padding:20px;position:relative}
+.fleet-card .img .tag{position:absolute;top:14px;left:14px;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:800;padding:5px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.06em}
+.fleet-card .body{padding:24px}
+.fleet-card h3{font-size:26px;color:var(--ink)}
+.fleet-card p{color:var(--muted);font-size:15px;margin:8px 0 14px}
+.fleet-card ul{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.fleet-card li{display:flex;gap:8px;align-items:center}
+.fleet-card li::before{content:"";width:7px;height:7px;background:var(--yellow-2);border-radius:2px;transform:rotate(45deg)}
+
+/* Testimonials */
+.reviews-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:46px;flex-wrap:wrap}
+.rating-box{display:flex;align-items:center;gap:16px;background:var(--bg);padding:16px 22px;border-radius:14px}
+.rating-box b{font-family:"Barlow Condensed";font-size:46px;line-height:1;color:var(--ink)}
+.stars{color:var(--yellow-2);letter-spacing:2px;font-size:18px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{border:1px solid var(--line);border-radius:16px;padding:28px;position:relative;background:#fff}
+.review .q{position:absolute;top:18px;right:24px;font-family:Georgia,serif;font-size:70px;line-height:1;color:#f2f3f5}
+.review p{margin:14px 0 22px;color:#384152;font-size:15.5px;position:relative}
+.reviewer{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--ink);background:var(--yellow)}
+.reviewer b{display:block;font-size:15px}
+.reviewer small{color:var(--muted)}
+
+/* FAQ */
+.faq{background:var(--bg)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.faq-side .card{margin-top:28px;background:var(--ink);color:#fff;border-radius:18px;padding:28px}
+.faq-side .card h4{font-family:"Barlow Condensed";text-transform:uppercase;font-size:28px}
+.faq-side .card p{color:#9aa4b4;margin:6px 0 18px;font-size:15px}
+.acc{display:grid;gap:12px}
+.acc-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 22px;background:none;border:0;font:inherit;font-weight:700;font-size:16.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.acc-btn .pm{flex:none;width:32px;height:32px;border-radius:8px;background:var(--bg);display:grid;place-items:center;transition:.3s;font-size:20px}
+.acc-item.open .pm{background:var(--yellow);transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-panel p{padding:0 22px 22px;color:var(--muted)}
+
+/* CTA band */
+.cta-band{background:var(--yellow);position:relative;overflow:hidden}
+.cta-band::after{content:"";position:absolute;right:-60px;top:0;bottom:0;width:340px;background:repeating-linear-gradient(-45deg,rgba(13,17,23,.09) 0 18px,transparent 18px 36px)}
+.cta-band .wrap{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:30px;padding-top:56px;padding-bottom:56px;flex-wrap:wrap}
+.cta-band h2{font-size:clamp(34px,4.4vw,52px);color:var(--ink)}
+.cta-band p{font-weight:600;color:#4b4120;margin-top:6px}
+.cta-band .big-phone{font-family:"Barlow Condensed";font-weight:800;font-size:44px;color:var(--ink);display:flex;align-items:center;gap:12px}
+
+/* Contact */
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.contact-info{display:grid;gap:16px;margin-top:30px}
+.ci{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:14px}
+.ci .ic{width:48px;height:48px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
+.ci .ic svg{width:22px;color:var(--yellow)}
+.ci small{display:block;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.ci b{font-size:17px}
+.contact-form{background:var(--bg);border-radius:20px;padding:36px}
+.contact-form h3{font-size:34px;color:var(--ink);margin-bottom:6px}
+.contact-form .sub{color:var(--muted);margin-bottom:22px}
+
+/* Footer */
+footer{background:var(--ink);color:#9aa4b4;font-size:14.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding:72px 0 48px}
+.foot h5{font-family:"Barlow Condensed";text-transform:uppercase;font-size:20px;color:#fff;margin-bottom:16px;letter-spacing:.04em}
+.foot ul{list-style:none;display:grid;gap:9px}
+.foot a:hover{color:var(--yellow)}
+.foot .logo-text{color:#fff}
+.foot p{margin-top:16px;max-width:320px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
+
+/* Mobile call bar */
+.mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;grid-template-columns:1fr 1fr;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.mobile-bar a{padding:16px;text-align:center;font-weight:800;display:flex;justify-content:center;align-items:center;gap:8px}
+.mobile-bar a svg{width:18px}
+.mobile-bar .call{background:var(--yellow);color:var(--ink)}
+.mobile-bar .quote{background:var(--ink);color:#fff}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1080px){
+  .grid-services{grid-template-columns:repeat(2,1fr)}
+  .areas-grid{grid-template-columns:repeat(3,1fr)}
+  .menu{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
+  .menu.open a{padding:16px 22px;border-top:1px solid var(--line)}
+  .menu.open a::after{display:none}
+}
+@media (max-width:920px){
+  .hero .wrap,.why .wrap,.faq .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero .wrap{padding-top:56px;gap:40px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid rgba(13,17,23,.14)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:44px}
+  .steps::before{display:none}
+  .fleet-grid,.reviews{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .nav-phone div{display:none}
+  .topbar .links{display:none}
+}
+@media (max-width:600px){
+  .section{padding:72px 0}
+  .grid-services,.areas-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .nav-cta .btn{display:none}
+  .mobile-bar{display:grid}
+  body{padding-bottom:56px}
+  .quote-card,.contact-form{padding:24px}
+  .cta-band .big-phone{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-tow" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 34V22l6-8h10v20"/><path d="M19 34h26V28H19"/><path d="M45 28 33 16"/><circle cx="11" cy="35" r="4"/><circle cx="37" cy="35" r="4"/><path d="M9 14v8h10"/></symbol>
+    <symbol id="i-crash" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32v-7l5-9h18l6 9h7v7"/><circle cx="14" cy="33" r="4"/><circle cx="34" cy="33" r="4"/><path d="M24 4v6M15 7l3 5M33 7l-3 5"/></symbol>
+    <symbol id="i-carrier" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 36h44"/><path d="M4 36V24h8l4-6h8"/><path d="M24 30h20"/><path d="M27 30v-5l3-4h8l4 4v5"/><circle cx="10" cy="38" r="3"/><circle cx="38" cy="38" r="3"/></symbol>
+    <symbol id="i-road" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44 20 4M34 44 28 4M24 8v4M24 20v6M24 34v6"/></symbol>
+    <symbol id="i-machine" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="28" width="26" height="10" rx="5"/><path d="M10 28v-8h12l4 8"/><path d="m26 20 10-12 8 6-4 8"/><circle cx="10" cy="33" r="1.5"/><circle cx="24" cy="33" r="1.5"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="32" r="7"/><circle cx="38" cy="32" r="7"/><path d="M10 32h12l8-12h6M30 20l8 12M18 20h8"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="40" height="26" rx="3"/><path d="M12 14V9h6v5M30 14V9h6v5M12 27h8M33 23v8M29 27h8"/></symbol>
+    <symbol id="i-map" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 12-6 16 6 12-6v30l-12 6-16-6-12 6z"/><path d="M16 6v30M32 12v30"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  </defs>
+</svg>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="live"><span class="dot"></span> Trucks on the road right now — 24/7 dispatch across Australia</div>
+    <div class="links">
+      <a href="mailto:bookings@yourdomain.com.au">bookings@yourdomain.com.au</a>
+      <a href="#areas">Service Areas</a>
+      <a href="#faq">FAQs</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Northline Towing home">
+      <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="#ffc21a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 34V22l6-8h9v20"/><path d="M19 34h25v-6H19"/><path d="M44 28 32 16"/><circle cx="12" cy="35" r="3.5"/><circle cx="36" cy="35" r="3.5"/></svg></span>
+      <span class="logo-text">Northline<small>Towing & Transport</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#areas">Areas</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:1300000000" class="nav-phone">
+        <span class="ic"><svg><use href="#i-phone"/></svg></span>
+        <div><small>24/7 Hotline</small>1300 000 000</div>
+      </a>
+      <a href="#contact" class="btn btn-yellow">Get a Quote</a>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-stripes"></div>
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span> Average arrival: under 45 minutes in metro areas</span>
+      <h1>Fast, Safe <em>Towing</em><br>& Car Transport<br>Across Australia</h1>
+      <p class="lead">Broken down, crashed or moving a vehicle interstate? Our licensed operators and modern tilt-tray fleet are ready day and night — with upfront pricing and no surprises.</p>
+      <div class="hero-actions">
+        <a href="tel:1300000000" class="btn btn-yellow"><svg><use href="#i-phone"/></svg> Call 1300 000 000</a>
+        <a href="#services" class="btn btn-ghost">Our Services <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-checks">
+        <span><svg><use href="#i-check"/></svg> Fully licensed & insured</span>
+        <span><svg><use href="#i-check"/></svg> Insurance claims handled</span>
+        <span><svg><use href="#i-check"/></svg> All vehicle types</span>
+      </div>
+    </div>
+
+    <div class="quote-card" id="quick-quote">
+      <h3>Get a Free Quote</h3>
+      <p class="sub">Tell us where and what — we'll call you back within 15 minutes.</p>
+      <form class="js-form" data-subject="Quick quote request — website">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <div class="row2">
+          <div class="field"><label for="q-name">Name</label><input id="q-name" name="Name" required placeholder="Your name"></div>
+          <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="Phone" type="tel" required placeholder="04xx xxx xxx"></div>
+        </div>
+        <div class="field"><label for="q-service">Service needed</label>
+          <select id="q-service" name="Service" required>
+            <option value="">Select a service</option>
+            <option>Emergency Towing</option><option>Accident Recovery</option><option>Car Transport (Tilt Tray)</option><option>Interstate Transport</option><option>Machinery & Equipment</option><option>Motorbike Towing</option><option>Roadside Assistance</option><option>Other</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="q-from">Pick-up</label><input id="q-from" name="Pick-up suburb" placeholder="Suburb / postcode"></div>
+          <div class="field"><label for="q-to">Drop-off</label><input id="q-to" name="Drop-off suburb" placeholder="Suburb / postcode"></div>
+        </div>
+        <button class="btn btn-dark" type="submit" style="width:100%;margin-top:6px">Request My Quote <svg><use href="#i-arrow"/></svg></button>
+        <div class="form-status" role="status"></div>
+        <p class="form-note">Urgent? Call us directly — we answer 24/7.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b><span class="count" data-to="24">0</span>/7</b><span>Always available</span></div>
+    <div class="stat"><b><span class="count" data-to="15000">0</span>+</b><span>Vehicles moved</span></div>
+    <div class="stat"><b><span class="count" data-to="45">0</span> min</b><span>Avg metro response</span></div>
+    <div class="stat"><b><span class="count" data-to="4.9" data-dec="1">0</span>★</b><span>Customer rating</span></div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Towing & transport services for every situation</h2>
+      <p>From a flat battery on the highway to a classic car going interstate — one call covers it all.</p>
+    </div>
+    <div class="grid-services">
+      <article class="svc reveal"><span class="num">01</span><div class="ic"><svg><use href="#i-tow"/></svg></div><h3>Emergency Towing</h3><p>24/7 rapid-response towing for breakdowns on roads, highways, driveways and car parks.</p></article>
+      <article class="svc reveal"><span class="num">02</span><div class="ic"><svg><use href="#i-crash"/></svg></div><h3>Accident Recovery</h3><p>Safe recovery from crash scenes, with help lodging your insurance claim and paperwork.</p></article>
+      <article class="svc reveal"><span class="num">03</span><div class="ic"><svg><use href="#i-carrier"/></svg></div><h3>Tilt Tray Transport</h3><p>Damage-free car moves for dealers, panel shops, mechanics, auctions and private sellers.</p></article>
+      <article class="svc reveal"><span class="num">04</span><div class="ic"><svg><use href="#i-map"/></svg></div><h3>Interstate Transport</h3><p>Door-to-door vehicle transport between all capital cities and regional towns.</p></article>
+      <article class="svc reveal"><span class="num">05</span><div class="ic"><svg><use href="#i-machine"/></svg></div><h3>Machinery & Equipment</h3><p>Transport for excavators, forklifts, generators, containers and site equipment.</p></article>
+      <article class="svc reveal"><span class="num">06</span><div class="ic"><svg><use href="#i-bike"/></svg></div><h3>Motorbike Towing</h3><p>Purpose-built cradles and soft-ties to move bikes and scooters without a scratch.</p></article>
+      <article class="svc reveal"><span class="num">07</span><div class="ic"><svg><use href="#i-battery"/></svg></div><h3>Roadside Assistance</h3><p>Jump starts, flat tyres, lockouts and fuel delivery to get you moving again fast.</p></article>
+      <article class="svc reveal"><span class="num">08</span><div class="ic"><svg><use href="#i-road"/></svg></div><h3>Low-Clearance & Prestige</h3><p>Split-deck and low-angle trays for lowered, luxury, classic and performance vehicles.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section class="section why" id="why">
+  <div class="wrap">
+    <div class="why-visual reveal">
+      <div class="float f1"><span class="ic"><svg><use href="#i-clock"/></svg></span><div><b>45 min</b><small>Avg. metro arrival</small></div></div>
+      <div class="float f2"><span class="ic"><svg><use href="#i-shield"/></svg></span><div><b>$20M</b><small>Public liability cover</small></div></div>
+      <div class="road"></div>
+      <svg viewBox="0 0 600 240" class="truck-svg" aria-hidden="true">
+        <g>
+          <rect x="70" y="150" width="400" height="16" rx="4" fill="#2b3442"/>
+          <path d="M470 166V96c0-6 4-10 10-10h40l44 46v34z" fill="#ffc21a"/>
+          <path d="M486 100h32l30 32h-62z" fill="#9fd3ff" opacity=".85"/>
+          <rect x="556" y="146" width="16" height="10" rx="3" fill="#fff4d1"/>
+          <rect x="470" y="160" width="104" height="10" fill="#e3a600"/>
+          <path d="M60 140l410-14v14L60 150z" fill="#3a4556"/>
+          <rect x="60" y="138" width="410" height="8" fill="#c9ced6"/>
+          <path d="M120 138c4-26 20-40 44-44l64-6c22 0 40 10 56 26l46 6c22 4 34 12 36 18z" fill="#f4f5f7"/>
+          <path d="M180 100l48-6c16 0 30 6 42 18H176z" fill="#2b3442"/>
+          <circle cx="170" cy="140" r="18" fill="#111"/><circle cx="170" cy="140" r="8" fill="#9aa4b4"/>
+          <circle cx="320" cy="140" r="18" fill="#111"/><circle cx="320" cy="140" r="8" fill="#9aa4b4"/>
+          <circle cx="120" cy="182" r="24" fill="#111"/><circle cx="120" cy="182" r="10" fill="#c9ced6"/>
+          <circle cx="190" cy="182" r="24" fill="#111"/><circle cx="190" cy="182" r="10" fill="#c9ced6"/>
+          <circle cx="520" cy="182" r="24" fill="#111"/><circle cx="520" cy="182" r="10" fill="#c9ced6"/>
+          <rect x="500" y="78" width="30" height="8" rx="3" fill="#ff7a1a"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="section-head reveal" style="margin-bottom:24px">
+        <span class="eyebrow">Why choose Northline</span>
+        <h2>Local operators. National reach.</h2>
+        <p>We treat every vehicle like it's our own and every call like an emergency — because to you, it usually is.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal"><span class="ic"><svg><use href="#i-clock"/></svg></span><div><h4>Rapid 24/7 response</h4><p>Live dispatch with GPS-tracked trucks means the nearest operator is sent straight to you.</p></div></div>
+        <div class="why-item reveal"><span class="ic"><svg><use href="#i-dollar"/></svg></span><div><h4>Upfront, fixed pricing</h4><p>You get the price before we roll. No hidden call-out fees or after-hours surprises.</p></div></div>
+        <div class="why-item reveal"><span class="ic"><svg><use href="#i-shield"/></svg></span><div><h4>Licensed & fully insured</h4><p>Accredited operators, comprehensive goods-in-transit cover and full public liability.</p></div></div>
+        <div class="why-item reveal"><span class="ic"><svg><use href="#i-users"/></svg></span><div><h4>Insurer & fleet friendly</h4><p>We work with major insurers, dealerships and fleet managers on account.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section process">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Back on the road in 4 easy steps</h2>
+      <p>Simple, fast and stress-free — whether it's an emergency or a planned move.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h4>Call or request</h4><p>Ring our 24/7 line or send the quote form with your location.</p></div>
+      <div class="step reveal"><div class="n">2</div><h4>Get your price</h4><p>We confirm a fixed price and an accurate arrival time.</p></div>
+      <div class="step reveal"><div class="n">3</div><h4>We arrive & load</h4><p>Our operator secures your vehicle safely on the tray.</p></div>
+      <div class="step reveal"><div class="n">4</div><h4>Safe delivery</h4><p>Delivered to your home, mechanic, yard or new city.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Fleet -->
+<section class="section fleet" id="fleet">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our fleet</span>
+      <h2>The right truck for every job</h2>
+      <p>Modern, well-maintained trucks equipped for cars, 4WDs, bikes and heavy machinery.</p>
+    </div>
+    <div class="fleet-grid">
+      <div class="fleet-card reveal">
+        <div class="img"><span class="tag">Most booked</span><svg viewBox="0 0 48 48" width="120" fill="none" style="color:#ffc21a"><use href="#i-carrier"/></svg></div>
+        <div class="body"><h3>Tilt Tray Trucks</h3><p>Our everyday workhorse for cars, utes, SUVs and small vans.</p><ul><li>Up to 4.5 tonne capacity</li><li>Wheel-lift & winch equipped</li><li>Metro & regional runs</li></ul></div>
+      </div>
+      <div class="fleet-card reveal">
+        <div class="img"><span class="tag">Prestige</span><svg viewBox="0 0 48 48" width="120" fill="none" style="color:#ffc21a"><use href="#i-road"/></svg></div>
+        <div class="body"><h3>Split-Deck Carriers</h3><p>Low loading angle for lowered, sports and classic cars.</p><ul><li>Soft wheel straps only</li><li>Ideal for show & auction cars</li><li>Enclosed option on request</li></ul></div>
+      </div>
+      <div class="fleet-card reveal">
+        <div class="img"><span class="tag">Heavy</span><svg viewBox="0 0 48 48" width="120" fill="none" style="color:#ffc21a"><use href="#i-machine"/></svg></div>
+        <div class="body"><h3>Heavy Haulage</h3><p>Tag trailers and heavy tilt trays for plant and equipment.</p><ul><li>Up to 12 tonne machinery</li><li>Containers & portables</li><li>Site-to-site transfers</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Areas -->
+<section class="section" id="areas">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Service areas</span>
+      <h2>Covering Australia, coast to coast</h2>
+      <p>Metro towing in every capital city, plus regional and interstate transport on all major routes.</p>
+    </div>
+    <div class="areas-grid">
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Sydney</span><small>NSW</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Melbourne</span><small>VIC</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Brisbane</span><small>QLD</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Perth</span><small>WA</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Adelaide</span><small>SA</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Canberra</span><small>ACT</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Gold Coast</span><small>QLD</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Newcastle</span><small>NSW</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Sunshine Coast</span><small>QLD</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Geelong</span><small>VIC</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Hobart</span><small>TAS</small></a>
+      <a href="#contact" class="area reveal"><span><svg><use href="#i-pin"/></svg> Darwin</span><small>NT</small></a>
+    </div>
+    <p class="areas-note">Don't see your suburb? <a href="#contact">Ask us</a> — we likely cover it.</p>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="section" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div class="section-head reveal" style="margin:0">
+        <span class="eyebrow">Reviews</span>
+        <h2>What our customers say</h2>
+      </div>
+      <div class="rating-box reveal"><b>4.9</b><div><div class="stars">★★★★★</div><small style="color:var(--muted);font-weight:600">Based on 500+ Google reviews</small></div></div>
+    </div>
+    <div class="reviews">
+      <div class="review reveal"><span class="q">“</span><div class="stars">★★★★★</div><p>Broke down on the M1 at 11pm with two kids in the car. The driver was there in 35 minutes, super calm and professional. Can't recommend enough.</p><div class="reviewer"><span class="avatar">SM</span><div><b>Sarah M.</b><small>Gold Coast, QLD</small></div></div></div>
+      <div class="review reveal"><span class="q">“</span><div class="stars">★★★★★</div><p>Moved my lowered Commodore from Melbourne to Brisbane. Split-deck truck, soft straps, regular updates — arrived spotless. Fair price too.</p><div class="reviewer"><span class="avatar">JT</span><div><b>Jason T.</b><small>Melbourne, VIC</small></div></div></div>
+      <div class="review reveal"><span class="q">“</span><div class="stars">★★★★★</div><p>We use Northline for all our dealership transfers. Always on time, always careful, and invoicing is simple. Great team to work with.</p><div class="reviewer"><span class="avatar">PK</span><div><b>Priya K.</b><small>Fleet Manager, Sydney</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="faq-side reveal">
+      <span class="eyebrow">FAQs</span>
+      <h2 style="font-size:clamp(34px,4.4vw,52px);margin:12px 0 14px;color:var(--ink)">Questions? We've got answers.</h2>
+      <p style="color:var(--muted)">Can't find what you're looking for? Our team is on the phone 24/7.</p>
+      <div class="card">
+        <h4>Need help right now?</h4>
+        <p>Speak to a real person — not a call centre.</p>
+        <a href="tel:1300000000" class="btn btn-yellow"><svg><use href="#i-phone"/></svg> 1300 000 000</a>
+      </div>
+    </div>
+    <div class="acc">
+      <div class="acc-item reveal"><button class="acc-btn">How fast can you get to me?<span class="pm">+</span></button><div class="acc-panel"><p>In metro areas our average arrival time is under 45 minutes. When you call, we'll give you an accurate ETA based on the nearest available truck.</p></div></div>
+      <div class="acc-item reveal"><button class="acc-btn">How much does a tow cost?<span class="pm">+</span></button><div class="acc-panel"><p>Pricing depends on vehicle type, distance, access and urgency. We always confirm a fixed price before dispatching, so there are no surprises.</p></div></div>
+      <div class="acc-item reveal"><button class="acc-btn">Do you work with insurance companies?<span class="pm">+</span></button><div class="acc-panel"><p>Yes. We work with most major Australian insurers and can help with claim paperwork and towing to an approved repairer.</p></div></div>
+      <div class="acc-item reveal"><button class="acc-btn">Can you transport unregistered or non-running vehicles?<span class="pm">+</span></button><div class="acc-panel"><p>Absolutely. Our winch-equipped tilt trays can load non-running, damaged and unregistered vehicles safely.</p></div></div>
+      <div class="acc-item reveal"><button class="acc-btn">Do you do interstate car transport?<span class="pm">+</span></button><div class="acc-panel"><p>Yes — door-to-door transport between all capital cities and major regional centres. Ask us for a quote and estimated transit time.</p></div></div>
+      <div class="acc-item reveal"><button class="acc-btn">What payment methods do you accept?<span class="pm">+</span></button><div class="acc-panel"><p>We accept card, bank transfer and approved business accounts. Payment is taken once your vehicle is safely delivered.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2>Stuck on the side of the road?</h2>
+      <p>Stay safe, switch on your hazards and give us a call — we're on our way.</p>
+    </div>
+    <a href="tel:1300000000" class="big-phone"><svg width="38" height="38"><use href="#i-phone"/></svg> 1300 000 000</a>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="section-head reveal" style="margin-bottom:0">
+        <span class="eyebrow">Contact us</span>
+        <h2>Book a tow or request a quote</h2>
+        <p>Fill in the form and our dispatch team will get back to you shortly. For emergencies, please call.</p>
+      </div>
+      <div class="contact-info">
+        <a href="tel:1300000000" class="ci reveal"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><small>24/7 Phone</small><b>1300 000 000</b></div></a>
+        <a href="mailto:bookings@yourdomain.com.au" class="ci reveal"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><small>Email</small><b>bookings@yourdomain.com.au</b></div></a>
+        <div class="ci reveal"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><small>Head office</small><b>123 Example St, Sydney NSW 2000</b></div></div>
+        <div class="ci reveal"><span class="ic"><svg><use href="#i-clock"/></svg></span><div><small>Hours</small><b>Open 24 hours, 7 days</b></div></div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send us your details</h3>
+      <p class="sub">We usually reply within 15 minutes during business hours.</p>
+      <form class="js-form" data-subject="New booking / quote request — website">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <div class="row2">
+          <div class="field"><label for="c-name">Full name *</label><input id="c-name" name="Name" required></div>
+          <div class="field"><label for="c-phone">Phone *</label><input id="c-phone" name="Phone" type="tel" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email"></div>
+          <div class="field"><label for="c-service">Service *</label>
+            <select id="c-service" name="Service" required>
+              <option value="">Select…</option><option>Emergency Towing</option><option>Accident Recovery</option><option>Car Transport (Tilt Tray)</option><option>Interstate Transport</option><option>Machinery & Equipment</option><option>Motorbike Towing</option><option>Roadside Assistance</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-from">Pick-up location</label><input id="c-from" name="Pick-up location" placeholder="Suburb / address"></div>
+          <div class="field"><label for="c-to">Drop-off location</label><input id="c-to" name="Drop-off location" placeholder="Suburb / address"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-vehicle">Vehicle (make / model)</label><input id="c-vehicle" name="Vehicle" placeholder="e.g. Toyota Hilux 2019"></div>
+          <div class="field"><label for="c-date">Preferred date</label><input id="c-date" name="Preferred date" type="date"></div>
+        </div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="Message" placeholder="Is the vehicle running? Any access issues?"></textarea></div>
+        <button class="btn btn-yellow" type="submit" style="width:100%">Send Request <svg><use href="#i-arrow"/></svg></button>
+        <div class="form-status" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#top" class="logo"><span class="logo-mark" style="background:var(--yellow)"><svg viewBox="0 0 48 48" fill="none" stroke="#0d1117" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 34V22l6-8h9v20"/><path d="M19 34h25v-6H19"/><path d="M44 28 32 16"/><circle cx="12" cy="35" r="3.5"/><circle cx="36" cy="35" r="3.5"/></svg></span><span class="logo-text">Northline<small>Towing & Transport</small></span></a>
+      <p>24/7 towing, recovery and vehicle transport across Australia. Licensed, insured and trusted by drivers, dealers and insurers.</p>
+    </div>
+    <div><h5>Services</h5><ul><li><a href="#services">Emergency Towing</a></li><li><a href="#services">Accident Recovery</a></li><li><a href="#services">Car Transport</a></li><li><a href="#services">Interstate Transport</a></li><li><a href="#services">Machinery</a></li></ul></div>
+    <div><h5>Company</h5><ul><li><a href="#why">Why Us</a></li><li><a href="#fleet">Our Fleet</a></li><li><a href="#areas">Service Areas</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQs</a></li></ul></div>
+    <div><h5>Contact</h5><ul><li><a href="tel:1300000000">1300 000 000</a></li><li><a href="mailto:bookings@yourdomain.com.au">bookings@yourdomain.com.au</a></li><li>123 Example St, Sydney NSW 2000</li><li>ABN 00 000 000 000</li></ul></div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="yr"></span> Northline Towing & Transport. All rights reserved.</span>
+    <span>Tow Truck Operator Licence No. XXXXX</span>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:1300000000" class="call"><svg><use href="#i-phone"/></svg> Call Now</a>
+  <a href="#contact" class="quote">Get a Quote</a>
+</div>
+
+<script>
+/* ================= SETTINGS =================
+   Form responses go to this email (via FormSubmit.co — free, no backend).
+   First submission sends a one-time activation email to this address: click "Activate".  */
+const FORM_EMAIL = "your-email@example.com";
+/* ============================================ */
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Sticky header shadow
+const header = document.getElementById('header');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10));
+
+// Mobile menu
+const menu = document.getElementById('menu');
+document.getElementById('burger').addEventListener('click', () => menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+// Counters
+const cio = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), t0 = performance.now();
+  (function tick(t){
+    const p = Math.min((t - t0) / 1600, 1), v = to * (1 - Math.pow(1 - p, 3));
+    el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-AU');
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+  cio.unobserve(el);
+}), { threshold: .5 });
+document.querySelectorAll('.count').forEach(el => cio.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.acc-btn').forEach(btn => btn.addEventListener('click', () => {
+  const item = btn.parentElement, panel = item.querySelector('.acc-panel'), open = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i => { i.classList.remove('open'); i.querySelector('.acc-panel').style.maxHeight = null; });
+  if (!open) { item.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px'; }
+}));
+
+// Forms -> email
+document.querySelectorAll('.js-form').forEach(form => form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const status = form.querySelector('.form-status'), btn = form.querySelector('button[type=submit]');
+  if (form._honey.value) return;
+  const data = Object.fromEntries(new FormData(form));
+  delete data._honey;
+  data._subject = form.dataset.subject;
+  data._template = "table";
+  btn.disabled = true; const label = btn.innerHTML; btn.textContent = 'Sending…';
+  status.className = 'form-status';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error();
+    status.textContent = '✓ Thanks! Your request has been sent. We\'ll be in touch shortly.';
+    status.classList.add('ok'); form.reset();
+  } catch {
+    status.textContent = 'Sorry, something went wrong. Please call us on 1300 000 000.';
+    status.classList.add('err');
+  }
+  btn.disabled = false; btn.innerHTML = label;
+}));
+</script>
+</body>
+</html>
