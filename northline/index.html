@@ -20,6 +20,7 @@
 html{scroll-behavior:smooth}
 body{overflow-x:clip;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
+svg:not([viewBox]){aspect-ratio:1/1;height:auto;flex:none}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
 h1,h2,h3,.display{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
@@ -232,17 +233,17 @@ header.scrolled{box-shadow:0 8px 30px -14px rgba(0,0,0,.25)}
 
 /* Footer */
 footer{background:var(--ink);color:#9aa4b4;font-size:14.5px}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding:72px 0 48px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-top:72px;padding-bottom:48px}
 .foot h5{font-family:"Barlow Condensed";text-transform:uppercase;font-size:20px;color:#fff;margin-bottom:16px;letter-spacing:.04em}
 .foot ul{list-style:none;display:grid;gap:9px}
 .foot a:hover{color:var(--yellow)}
 .foot .logo-text{color:#fff}
 .foot p{margin-top:16px;max-width:320px}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
 
 /* Mobile call bar */
 .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;grid-template-columns:1fr 1fr;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
-.mobile-bar a{padding:16px;text-align:center;font-weight:800;display:flex;justify-content:center;align-items:center;gap:8px}
+.mobile-bar a{padding:11px 10px;font-size:14px;text-align:center;font-weight:800;display:flex;justify-content:center;align-items:center;gap:8px}
 .mobile-bar a svg{width:18px}
 .mobile-bar .call{background:var(--yellow);color:var(--ink)}
 .mobile-bar .quote{background:var(--ink);color:#fff}
@@ -281,7 +282,27 @@ footer{background:var(--ink);color:#9aa4b4;font-size:14.5px}
   .foot{grid-template-columns:1fr}
   .nav-cta .btn{display:none}
   .mobile-bar{display:grid}
-  body{padding-bottom:56px}
+  body{padding-bottom:46px}
+  .mobile-bar a svg{width:15px}
+  .hero h1{font-size:38px}
+  .hero p.lead{font-size:16px}
+  .hero .wrap{padding-top:40px;padding-bottom:56px}
+  .section-head h2,.faq-side h2{font-size:30px!important}
+  .section-head p{font-size:15.5px}
+  .section-head{margin-bottom:36px}
+  .svc h3,.fleet-card h3{font-size:22px}
+  .stat b{font-size:40px}
+  .stat{padding:24px 12px}
+  .quote-card h3,.contact-form h3{font-size:26px}
+  .cta-band h2{font-size:30px}
+  .step h4{font-size:21px}
+  .acc-btn{font-size:15px;padding:16px 18px}
+  .why-visual{min-height:340px}
+  .hero-actions{margin:26px 0 30px}
+  .hero-actions .btn{width:100%;padding:13px 16px}
+  .btn{font-size:14.5px}
+  .foot{gap:28px;padding-top:52px}
+  .foot-bottom{flex-direction:column;gap:6px}
   .quote-card,.contact-form{padding:24px}
   .cta-band .big-phone{font-size:34px}
 }

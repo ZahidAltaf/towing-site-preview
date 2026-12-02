@@ -20,6 +20,7 @@ html{scroll-behavior:smooth}
 body{overflow-x:clip;font-family:Manrope,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 svg{display:block}
+svg:not([viewBox]){aspect-ratio:1/1;height:auto;flex:none}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;letter-spacing:-.03em;line-height:1.02;font-weight:700}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
@@ -303,7 +304,32 @@ footer{background:var(--ink);color:#a9a395;padding:90px 0 30px;border-radius:40p
   .swap{margin:0 auto;transform:rotate(90deg)}
   .form-card{padding:24px}
   .fleet{border-radius:28px;margin:0 8px}
-  .foot-cols{grid-template-columns:1fr}
+  .foot-cols{grid-template-columns:1fr;gap:28px;padding:40px 0}
+  .hero h1{font-size:42px;margin:16px 0 18px}
+  .hero .lead{font-size:16px}
+  .hero-actions{margin:26px 0 30px}
+  .hero-actions .btn{width:100%;justify-content:center;padding:13px 18px}
+  .btn{font-size:14.5px}
+  .head{margin-bottom:36px}
+  .head h2,.route h2,.quote h2,.faq-grid h2{font-size:32px!important}
+  .head p{font-size:15.5px}
+  .tile{padding:24px}
+  .tile h3{font-size:23px;margin:16px 0 6px}
+  .tab-info h3{font-size:30px}
+  .tab-visual{min-height:220px}
+  .fstep h3{font-size:24px}
+  .chip span{padding:14px 8px;font-size:13.5px}
+  .rev p{font-size:16px}
+  summary{font-size:18px}
+  .foot-cta h2{font-size:34px}
+  .foot-bottom{flex-direction:column;gap:6px}
+  .track span{font-size:20px}
+  .marquee{padding:14px 0;margin-top:40px}
+  .hero-panel{min-height:400px;padding:20px}
+  .live-card b{font-size:22px}
+  .mini b{font-size:22px}
+  .fab{width:52px;height:52px;right:14px;bottom:14px}
+  .fab svg{width:22px}
 }
 </style>
 </head>
